@@ -1,0 +1,200 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--vp-ink-900);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--vp-ink-500);
+}
+
+.ownerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background-color: var(--vp-surface-sand);
+  border: 1px solid var(--vp-border);
+  font-size: 0.87rem;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.connCard {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.connTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.connBrandRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.connIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--vp-green-50);
+  color: var(--vp-green-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.connName {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--vp-ink-900);
+}
+
+.connTagline {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--vp-ink-500);
+}
+
+.connDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--vp-ink-700);
+  line-height: 1.55;
+}
+
+.metaBox {
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--vp-surface-subtle);
+  border: 1px solid var(--vp-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.metaKey {
+  color: var(--vp-ink-500);
+}
+
+.metaVal {
+  font-weight: 600;
+  color: var(--vp-ink-900);
+}
+
+.mismatchBox {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--vp-danger-bg);
+  border: 1px solid #f0caca;
+  color: var(--vp-danger-ink);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.capabilities {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.capabilityItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--vp-ink-700);
+}
+
+.cardActions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nextStepBanner {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background-color: var(--vp-green-50);
+  border: 1px solid var(--vp-green-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stateBox {
+  padding: 18px;
+  border-radius: 14px;
+  background-color: var(--vp-surface-subtle);
+  border: 1px solid var(--vp-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  align-items: center;
+}
+
+.spinIcon {
+  animation: vpSpin 0.9s linear infinite;
+}
+
+@keyframes vpSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+}

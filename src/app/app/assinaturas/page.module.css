@@ -1,0 +1,173 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--vp-ink-900);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--vp-ink-500);
+}
+
+.subsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.subCard {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.unitName {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--vp-ink-900);
+}
+
+.unitCnpj {
+  font-size: 0.77rem;
+  color: var(--vp-ink-500);
+  margin-top: 2px;
+}
+
+.planLine {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--vp-ink-700);
+}
+
+.modulesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 4px 9px;
+  border-radius: 7px;
+  background-color: var(--vp-surface-subtle);
+  border: 1px solid var(--vp-border);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--vp-ink-700);
+}
+
+.metaRows {
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.metaKey {
+  color: var(--vp-ink-500);
+}
+
+.metaVal {
+  font-weight: 700;
+  color: var(--vp-ink-900);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vp-ink-900);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vp-ink-500);
+  border-bottom: 1px solid var(--vp-border);
+  background-color: var(--vp-surface-subtle);
+}
+
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--vp-border);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.mobileInvoices {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobileInvoiceCard {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .subsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .tableWrap {
+    display: none;
+  }
+
+  .mobileInvoices {
+    display: flex;
+  }
+}

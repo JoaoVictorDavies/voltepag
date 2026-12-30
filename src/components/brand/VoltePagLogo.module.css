@@ -1,0 +1,60 @@
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 700;
+  color: var(--vp-green-500);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.sm {
+  font-size: 1.28rem;
+}
+
+.md {
+  font-size: 1.56rem;
+}
+
+.lg {
+  font-size: 2.15rem;
+}
+
+.xl {
+  font-size: clamp(2.35rem, 5vw, 3.25rem);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--vp-radius-pill);
+  background-color: var(--volte-moss-soft);
+  border: 1px solid rgba(35, 59, 46, 0.14);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--volte-moss);
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--volte-gold);
+  flex-shrink: 0;
+}
+
+.badgeBrand {
+  font-weight: 700;
+  color: var(--volte-moss);
+}
+
+.badgeLight {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(197, 160, 89, 0.35);
+}

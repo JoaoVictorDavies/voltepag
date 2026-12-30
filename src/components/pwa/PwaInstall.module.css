@@ -1,0 +1,168 @@
+.sheetHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sheetTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.appIconPreview {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--vp-green-500);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 185, 92, 0.25);
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--vp-ink-900);
+}
+
+.sheetSubtitle {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--vp-ink-500);
+}
+
+.closeBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-border);
+  background-color: var(--vp-surface);
+  color: var(--vp-ink-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  background-color: var(--vp-surface-subtle);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stepCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--vp-radius-md);
+  background-color: var(--vp-surface-subtle);
+  border: 1px solid var(--vp-border);
+}
+
+.stepNum {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background-color: var(--vp-green-500);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stepContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepHeading {
+  margin: 0 0 3px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--vp-ink-900);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepDesc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--vp-ink-500);
+  line-height: 1.45;
+}
+
+.noteBox {
+  padding: 12px 14px;
+  border-radius: var(--vp-radius-sm);
+  background-color: var(--vp-green-50);
+  border: 1px solid var(--vp-green-100);
+  color: var(--vp-green-700);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.footerActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.installBannerCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background-color: var(--vp-surface-sand);
+  border: 1px solid var(--vp-border);
+  border-radius: var(--vp-radius-lg);
+}
+
+.installBannerMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.installBannerTitle {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--vp-ink-900);
+}
+
+.installBannerDesc {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--vp-ink-500);
+}
+
+@media (max-width: 640px) {
+  .installBannerCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

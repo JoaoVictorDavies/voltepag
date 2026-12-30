@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="VoltePag!">
+  <rect width="512" height="512" rx="112" fill="#00B95C" />
+  <g transform="translate(256, 261) scale(3.79)">
+    <polygon points="-46,-24 -35.5,-24 -27,8.5 -18.5,-24 -8,-24 -22,24 -32,24" fill="#FFFFFF" />
+    <path d="M-2,-24 H13 C22.5,-24 28.5,-17.5 28.5,-8.25 C28.5,1 22.5,7.5 13,7.5 H7.8 V24 H-2 Z M7.8,-15.2 V-1.3 H12.6 C16.8,-1.3 19.2,-4.1 19.2,-8.25 C19.2,-12.4 16.8,-15.2 12.6,-15.2 Z" fill="#FFFFFF" fill-rule="evenodd" />
+    <rect x="35.2" y="-24" width="9.6" height="31.5" rx="2.2" fill="#FFFFFF" />
+    <circle cx="40" cy="18.8" r="5.2" fill="#FFFFFF" />
+  </g>
+</svg>
