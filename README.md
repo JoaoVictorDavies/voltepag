@@ -26,3 +26,13 @@ npm run build
 ## Deploy
 
 Projeto Next.js (App Router) pronto para importação direta na Vercel (`main`).
+
+### Domínios e SEO
+
+- Domínio canônico do site: `https://voltepag.com.br`.
+- Adicione `voltepag.com.br`, `www.voltepag.com.br`, `voltepag.com` e `www.voltepag.com` em **Vercel → Project Settings → Domains**, vinculando-os ao ambiente de produção.
+- Mantenha `voltepag.com.br` como domínio principal e configure os outros três para redirecionar permanentemente para ele. Use os registros DNS apresentados na tela Domains da Vercel ao configurar a zona DNS na HostGator; não remova registros de e-mail existentes.
+- O projeto publica metadados Open Graph/Twitter, uma imagem social, `robots.txt` e `sitemap.xml`. A página institucional é indexável; o console de demonstração e a tela de acesso são marcados para não indexação.
+- Após publicar e confirmar HTTPS/redirecionamentos, cadastre `https://voltepag.com.br/` no Google Search Console e envie `https://voltepag.com.br/sitemap.xml`.
+
+O código não altera DNS nem configura as contas HostGator/Vercel. Esses passos precisam ser feitos nos painéis das contas que controlam o domínio e o projeto.

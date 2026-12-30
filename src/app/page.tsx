@@ -7,10 +7,20 @@ import {
   Store,
   Users,
 } from "lucide-react";
+import type { Metadata } from "next";
 import { PoweredByVolteBadge, VoltePagLogo } from "@/components/brand/VoltePagLogo";
 import { PwaInstallButton } from "@/components/pwa/PwaInstallButton";
 import { ConsolePreview } from "@/components/landing/ConsolePreview";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    url: "https://voltepag.com.br/",
+  },
+};
 
 export default function LandingPage() {
   return (

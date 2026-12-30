@@ -20,13 +20,28 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "VoltePag! — Controle financeiro e operacional do ecossistema Volte",
-    template: "%s · VoltePag!",
+    default: "VoltePag! | Controle financeiro multi-CNPJ e operação Volte",
+    template: "%s | VoltePag!",
   },
   description:
-    "Camada financeira, de controle operacional multi-CNPJ, gestão de equipe e carteiras de licenciados do ecossistema Volte.",
+    "Controle financeiro e operacional multi-CNPJ, gestão de equipes e carteiras de licenciados integrados ao ecossistema Volte.",
+  metadataBase: new URL("https://voltepag.com.br"),
   applicationName: "VoltePag!",
   manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "VoltePag!",
+    title: "VoltePag! | Controle financeiro multi-CNPJ e operação Volte",
+    description:
+      "Controle financeiro e operacional multi-CNPJ, gestão de equipes e carteiras de licenciados integrados ao ecossistema Volte.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VoltePag! | Controle financeiro multi-CNPJ e operação Volte",
+    description:
+      "Controle financeiro e operacional multi-CNPJ, gestão de equipes e carteiras de licenciados integrados ao ecossistema Volte.",
+  },
   appleWebApp: {
     capable: true,
     title: "VoltePag!",
