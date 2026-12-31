@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Calculator,
   Layers,
   Link2,
   ShieldCheck,
@@ -57,14 +58,13 @@ export default function LandingPage() {
             <div className={styles.heroCopy}>
               <VoltePagLogo size="xl" />
               <h1 className={styles.heroTitle}>
-                Controle multi-CNPJ, equipe e carteiras de licenciados em um só lugar.
+                Controle multi-CNPJ, operação conectada e acesso contábil em um só lugar.
               </h1>
               <p className={styles.heroSubtitle}>
-                A camada financeira, de controle operacional e de carteiras do ecossistema{" "}
+                A camada financeira e de controle operacional do ecossistema{" "}
                 <strong>Volte</strong>. Conecte suas unidades no{" "}
                 <strong>ô!fluxo</strong> e no <strong>volte!sempre</strong>, convide
-                gerentes por CNPJ e acompanhe repasses de licenciados com privacidade
-                entre contas.
+                gerentes por CNPJ e autorize contabilidades somente nas lojas escolhidas.
               </p>
 
               <div className={styles.heroCtas}>
@@ -147,7 +147,7 @@ export default function LandingPage() {
               </h2>
               <p className={styles.sectionDesc}>
                 Troque de contexto como em um aplicativo financeiro moderno — com limites
-                claros entre Dono, Gerente de unidade e Licenciado.
+                claros entre Dono, Gerente de unidade e Contabilidade.
               </p>
             </div>
 
@@ -190,17 +190,17 @@ export default function LandingPage() {
               <article className={styles.roleCard}>
                 <div>
                   <span className={styles.ecoIcon} style={{ marginBottom: 14 }}>
-                    <Layers size={20} />
+                    <Calculator size={20} />
                   </span>
-                  <h3 className={styles.roleTitle}>Licenciado</h3>
+                  <h3 className={styles.roleTitle}>Contabilidade</h3>
                   <p className={styles.roleDesc}>
-                    Carteira de lojas com status, módulos ativos, vencimento de faturas,
-                    detalhe de split, extrato de comissões e exportação CSV/PDF — sem
-                    acesso ao caixa privado da loja.
+                    Acesse somente CNPJs autorizados pelo dono. Cada escritório pode
+                    criar, gerenciar e revogar acessos dos seus contadores. Um mesmo CNPJ
+                    pode autorizar mais de uma contabilidade.
                   </p>
                 </div>
-                <Link href="/entrar?demo=licensee" className={styles.roleAction}>
-                  <span>Testar área do Licenciado</span>
+                <Link href="/entrar?demo=accountant" className={styles.roleAction}>
+                  <span>Testar área da Contabilidade</span>
                   <ArrowRight size={15} />
                 </Link>
               </article>
@@ -218,11 +218,10 @@ export default function LandingPage() {
                 Transparência e conformidade do ecossistema Volte
               </h3>
               <p className={styles.complianceText}>
-                O VoltePag! atua exclusivamente como camada financeira, de controle
-                operacional e de gestão de carteiras integrada aos sistemas Volte. Não é
-                um banco e não realiza intermediação bancária tradicional. Condições
-                comerciais e módulos são apresentados diretamente no contrato de cada
-                operação.
+                O VoltePag! organiza informações financeiras e operacionais por CNPJ e
+                permite que o dono autorize equipes contábeis para lojas específicas.
+                Cada contabilidade gerencia os acessos dos seus contadores. Não é um
+                banco e não realiza intermediação bancária tradicional.
               </p>
             </div>
           </div>
@@ -237,8 +236,8 @@ export default function LandingPage() {
               <PoweredByVolteBadge />
             </div>
             <p className={styles.footerCopy}>
-              voltepag.com.br · Braço financeiro e de controle do ecossistema Volte
-              (usevolte.com.br). Demonstração interativa com dados fictícios.
+              voltepag.com.br · Gestão financeira e operacional conectada ao ecossistema
+              Volte (usevolte.com.br). Demonstração interativa com dados fictícios.
             </p>
           </div>
 
@@ -246,7 +245,7 @@ export default function LandingPage() {
             <Link href="/entrar">Entrar no console</Link>
             <Link href="/entrar?demo=owner_multi">Demo Dono</Link>
             <Link href="/entrar?demo=manager">Demo Gerente</Link>
-            <Link href="/entrar?demo=licensee">Demo Licenciado</Link>
+            <Link href="/entrar?demo=accountant">Demo Contabilidade</Link>
           </div>
         </div>
       </footer>

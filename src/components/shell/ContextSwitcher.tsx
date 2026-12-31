@@ -50,6 +50,7 @@ export function ContextSwitcher() {
   }, [open]);
 
   const isManagerLocked = session.role === "manager";
+  const isAccountantLocked = session.role === "accountant";
   const isLicenseeContext =
     session.contextId === "licensee" || session.role === "licensee";
 
@@ -77,22 +78,33 @@ export function ContextSwitcher() {
     }
   };
 
-  if (isManagerLocked) {
+  if (isManagerLocked || isAccountantLocked) {
+    const lockedLabel = isAccountantLocked
+      ? "Escritório contábil"
+      : activeUnit
+        ? activeUnit.shortName
+        : "Unidade Moema";
+    const lockedSublabel = isAccountantLocked
+      ? "CNPJs autorizados pelo dono"
+      : `${activeUnit ? activeUnit.cnpj : "41.829.304/0002-01"} · Gerente`;
+
     return (
       <div className={styles.wrapper}>
         <div
           className={`${styles.trigger} ${styles.triggerLocked}`}
-          title="Acesso de gerente restrito à unidade convidada"
+          title={
+            isAccountantLocked
+              ? "Acesso restrito aos CNPJs autorizados pelo dono"
+              : "Acesso de gerente restrito à unidade convidada"
+          }
         >
           <span className={styles.iconTile}>
-            <Store size={16} />
+            {isAccountantLocked ? <Building2 size={16} /> : <Store size={16} />}
           </span>
           <span className={styles.meta}>
-            <span className={styles.label}>
-              {activeUnit ? activeUnit.shortName : "Unidade Moema"}
-            </span>
+            <span className={styles.label}>{lockedLabel}</span>
             <span className={`${styles.sublabel} tabular-nums`}>
-              {activeUnit ? activeUnit.cnpj : "41.829.304/0002-01"} · Gerente
+              {lockedSublabel}
             </span>
           </span>
           <Lock size={14} className={styles.chevron} aria-hidden="true" />
@@ -192,29 +204,6 @@ export function ContextSwitcher() {
               </button>
             );
           })}
-
-          <div className={styles.divider} />
-          <div className={styles.sectionTitle}>Parceria comercial</div>
-          <button
-            type="button"
-            className={`${styles.option}${isLicenseeContext ? ` ${styles.optionActive}` : ""}`}
-            onClick={() => handleSelect("licensee")}
-            role="option"
-            aria-selected={isLicenseeContext}
-          >
-            <span className={`${styles.iconTile} ${styles.iconTileLicensee}`}>
-              <Briefcase size={15} />
-            </span>
-            <span className={styles.optionText}>
-              <span className={styles.optionName}>Carteira Licenciado</span>
-              <span className={styles.optionMeta}>
-                Split, recorrência (%) e relatórios
-              </span>
-            </span>
-            {isLicenseeContext ? (
-              <Check size={16} color="var(--vp-green-600)" />
-            ) : null}
-          </button>
 
           <div className={styles.divider} />
           <Link

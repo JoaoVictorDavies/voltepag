@@ -20,11 +20,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "VoltePag! | Controle financeiro multi-CNPJ e operação Volte",
+    default: "VoltePag! | Gestão financeira e operacional multi-CNPJ",
     template: "%s | VoltePag!",
   },
   description:
-    "Controle financeiro e operacional multi-CNPJ, gestão de equipes e carteiras de licenciados integrados ao ecossistema Volte.",
+    "Conecte operações, gerencie equipes e compartilhe acessos contábeis por CNPJ no ecossistema Volte.",
   metadataBase: new URL("https://voltepag.com.br"),
   applicationName: "VoltePag!",
   manifest: "/manifest.webmanifest",
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "VoltePag!",
-    title: "VoltePag! | Controle financeiro multi-CNPJ e operação Volte",
+    title: "VoltePag! | Gestão financeira e operacional multi-CNPJ",
     description:
-      "Controle financeiro e operacional multi-CNPJ, gestão de equipes e carteiras de licenciados integrados ao ecossistema Volte.",
+      "Conecte operações, gerencie equipes e compartilhe acessos contábeis por CNPJ no ecossistema Volte.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "VoltePag! | Controle financeiro multi-CNPJ e operação Volte",
+    title: "VoltePag! | Gestão financeira e operacional multi-CNPJ",
     description:
-      "Controle financeiro e operacional multi-CNPJ, gestão de equipes e carteiras de licenciados integrados ao ecossistema Volte.",
+      "Conecte operações, gerencie equipes e compartilhe acessos contábeis por CNPJ no ecossistema Volte.",
   },
   appleWebApp: {
     capable: true,

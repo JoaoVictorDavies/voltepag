@@ -53,7 +53,7 @@ export function PwaInstallButton({
                     ? "Clique para instalar diretamente pelo seu navegador."
                     : isIOS
                       ? "Compatível com iPhone e iPad via Safari em 2 passos."
-                      : "Leve o console multi-CNPJ e a carteira de licenciados como aplicativo."}
+                      : "Leve o console multi-CNPJ e os acessos contábeis como aplicativo."}
               </p>
             </div>
           </div>

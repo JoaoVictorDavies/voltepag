@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import {
-  Briefcase,
   Building2,
+  Calculator,
   CheckCircle2,
   Link2,
   Monitor,
@@ -14,7 +14,7 @@ import { StatusBadge } from "@/components/shell/StatusBadge";
 import { VoltePagLogo } from "@/components/brand/VoltePagLogo";
 import styles from "./ConsolePreview.module.css";
 
-type PreviewTab = "multi" | "conexoes" | "licenciado";
+type PreviewTab = "multi" | "conexoes" | "contabilidade";
 type DeviceMode = "desktop" | "mobile";
 
 export function ConsolePreview() {
@@ -46,11 +46,11 @@ export function ConsolePreview() {
           <button
             type="button"
             role="tab"
-            aria-selected={tab === "licenciado"}
-            className={`${styles.tab}${tab === "licenciado" ? ` ${styles.tabActive}` : ""}`}
-            onClick={() => setTab("licenciado")}
+            aria-selected={tab === "contabilidade"}
+            className={`${styles.tab}${tab === "contabilidade" ? ` ${styles.tabActive}` : ""}`}
+            onClick={() => setTab("contabilidade")}
           >
-            Licenciado
+            Contabilidade
           </button>
         </div>
 
@@ -81,10 +81,10 @@ export function ConsolePreview() {
           <div className={styles.frameHeader}>
             <VoltePagLogo size="sm" />
             <span className={styles.frameContext}>
-              {tab === "licenciado" ? (
+              {tab === "contabilidade" ? (
                 <>
-                  <Briefcase size={13} color="#82621F" />
-                  Carteira Licenciado
+                  <Calculator size={13} color="var(--vp-green-700)" />
+                  Equipe Contábil
                 </>
               ) : (
                 <>
@@ -200,65 +200,53 @@ export function ConsolePreview() {
               </>
             ) : null}
 
-            {tab === "licenciado" ? (
+            {tab === "contabilidade" ? (
               <>
                 <div className={styles.kpiGrid}>
                   <div className={styles.kpiTile}>
-                    <span className={styles.kpiLabel}>Lojas na carteira</span>
-                    <span className={`${styles.kpiValue} tabular-nums`}>6 unidades</span>
-                    <span className={styles.kpiNote}>Privacidade preservada</span>
+                    <span className={styles.kpiLabel}>CNPJs autorizados</span>
+                    <span className={`${styles.kpiValue} tabular-nums`}>3 unidades</span>
+                    <span className={styles.kpiNote}>Escopo concedido pelo dono</span>
                   </div>
                   <div className={styles.kpiTile}>
-                    <span className={styles.kpiLabel}>Recorrência padrão</span>
-                    <span className={`${styles.kpiValue} tabular-nums`}>18% – 20%</span>
-                    <span className={styles.kpiNote}>Split automatizado</span>
+                    <span className={styles.kpiLabel}>Contabilidades na Matriz</span>
+                    <span className={`${styles.kpiValue} tabular-nums`}>2 escritórios</span>
+                    <span className={styles.kpiNote}>Acesso independente por CNPJ</span>
                   </div>
                   <div className={styles.kpiTile}>
-                    <span className={styles.kpiLabel}>Repasses do ciclo</span>
-                    <span className={`${styles.kpiValue} tabular-nums`}>Em split</span>
-                    <span className={styles.kpiNote}>CSV e impressão A4</span>
+                    <span className={styles.kpiLabel}>Contadores da equipe</span>
+                    <span className={`${styles.kpiValue} tabular-nums`}>4 acessos</span>
+                    <span className={styles.kpiNote}>Gerenciados pelo escritório</span>
                   </div>
                 </div>
 
-                <div className={styles.kpiTile}>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: 8,
-                    }}
-                  >
-                    <span className={styles.rowPrimary}>Composição visual do split da fatura</span>
-                    <StatusBadge tone="info">Em split</StatusBadge>
+                <div className={styles.listBlock}>
+                  <div className={styles.listRow}>
+                    <div>
+                      <div className={styles.rowPrimary}>Matriz Jardins</div>
+                      <div className={`${styles.rowMeta} tabular-nums`}>
+                        41.829.304/0001-12 · Rotina Contábil + Fiscal Integrado
+                      </div>
+                    </div>
+                    <StatusBadge tone="positive">Autorizado</StatusBadge>
                   </div>
-                  <div className={styles.splitBar} aria-hidden="true">
-                    <span className={styles.splitSetup} />
-                    <span className={styles.splitRecurrence} />
-                    <span className={styles.splitVolte} />
+                  <div className={styles.listRow}>
+                    <div>
+                      <div className={styles.rowPrimary}>Unidade Moema</div>
+                      <div className={`${styles.rowMeta} tabular-nums`}>
+                        41.829.304/0002-01 · Rotina Contábil
+                      </div>
+                    </div>
+                    <StatusBadge tone="positive">Autorizado</StatusBadge>
                   </div>
-                  <div className={styles.legendRow}>
-                    <span className={styles.legendItem}>
-                      <span
-                        className={styles.legendSwatch}
-                        style={{ backgroundColor: "var(--vp-green-500)" }}
-                      />
-                      Setup / implantação
-                    </span>
-                    <span className={styles.legendItem}>
-                      <span
-                        className={styles.legendSwatch}
-                        style={{ backgroundColor: "var(--volte-gold)" }}
-                      />
-                      Recorrência %
-                    </span>
-                    <span className={styles.legendItem}>
-                      <span
-                        className={styles.legendSwatch}
-                        style={{ backgroundColor: "var(--volte-moss)" }}
-                      />
-                      Operacional / Volte
-                    </span>
+                  <div className={styles.listRow}>
+                    <div>
+                      <div className={styles.rowPrimary}>Quiosque Pinheiros</div>
+                      <div className={`${styles.rowMeta} tabular-nums`}>
+                        41.829.304/0003-84 · Fiscal Integrado
+                      </div>
+                    </div>
+                    <StatusBadge tone="info">Escopo definido</StatusBadge>
                   </div>
                 </div>
               </>
@@ -283,7 +271,7 @@ export function ConsolePreview() {
               <span className={tab === "multi" ? styles.mobileNavActive : ""}>Início</span>
               <span className={tab === "conexoes" ? styles.mobileNavActive : ""}>Conexões</span>
               <span>Equipe</span>
-              <span className={tab === "licenciado" ? styles.mobileNavActive : ""}>Carteira</span>
+              <span className={tab === "contabilidade" ? styles.mobileNavActive : ""}>Contábil</span>
             </div>
           ) : null}
         </div>

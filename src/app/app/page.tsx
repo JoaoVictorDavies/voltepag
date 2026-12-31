@@ -34,6 +34,21 @@ export default function AppHomePage() {
     toggleChecklistItem,
   } = useVoltePag();
 
+  if (session.role === "accountant") {
+    return (
+      <div className={`vp-card ${styles.emptyCard}`}>
+        <h1 className={styles.title}>Acesse o espaço da Contabilidade</h1>
+        <p className={styles.subtitle}>
+          Consulte os CNPJs autorizados pelo dono e gerencie os acessos da sua equipe.
+        </p>
+        <Link href="/app/contabilidade" className="vp-btn vp-btn-primary">
+          <span>Abrir Contabilidade</span>
+          <ArrowRight size={16} />
+        </Link>
+      </div>
+    );
+  }
+
   // Caso o usuário esteja no contexto Licenciado mas acessou /app diretamente
   if (session.role === "licensee" || session.contextId === "licensee") {
     return (

@@ -1,10 +1,11 @@
-export type UserRole = "owner" | "manager" | "licensee";
+export type UserRole = "owner" | "manager" | "accountant" | "licensee";
 
 export type DemoScenario =
   | "owner_zero"
   | "owner_single"
   | "owner_multi"
   | "manager"
+  | "accountant"
   | "licensee";
 
 export type OwnerContextId = "network" | "unit-jardins" | "unit-moema" | "unit-pinheiros" | "licensee";
@@ -170,6 +171,11 @@ export const MANAGER_PROFILE = {
   name: "Lucas Ferreira",
   email: "lucas.ferreira@gmail.com",
   assignedUnitId: "unit-moema" as const,
+};
+
+export const ACCOUNTANT_PROFILE = {
+  name: "Equipe Contábil Demo",
+  email: "contabilidade.demo@example.com",
 };
 
 export const LICENSEE_PROFILE = {

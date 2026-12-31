@@ -11,6 +11,7 @@ import React, {
 } from "react";
 import {
   AppConnection,
+  ACCOUNTANT_PROFILE,
   DemoScenario,
   EcosystemAppId,
   INITIAL_CONNECTIONS,
@@ -328,6 +329,25 @@ export function VoltePagProvider({ children }: { children: React.ReactNode }) {
         return "/app";
       }
 
+      if (scenario === "accountant") {
+        const email = normalizedEmail || ACCOUNTANT_PROFILE.email;
+        updateStore((prev) => ({
+          ...prev,
+          session: {
+            isAuthenticated: true,
+            name: ACCOUNTANT_PROFILE.name,
+            email,
+            role: "accountant",
+            contextId: "network",
+            scenario,
+            linkedUnitIds: ["unit-jardins", "unit-moema", "unit-pinheiros"],
+            managerUnitId: null,
+          },
+        }));
+        showToast("Demonstração de contabilidade carregada com escopos autorizados.");
+        return "/app/contabilidade";
+      }
+
       const email = normalizedEmail || LICENSEE_PROFILE.email;
       updateStore((prev) => ({
         ...prev,
@@ -351,8 +371,12 @@ export function VoltePagProvider({ children }: { children: React.ReactNode }) {
   const switchContext = useCallback(
     (contextId: OwnerContextId) => {
       const current = getClientSnapshot();
-      if (current.session.role === "manager") {
-        showToast("Gerentes acessam apenas a unidade vinculada ao convite.");
+      if (current.session.role === "manager" || current.session.role === "accountant") {
+        showToast(
+          current.session.role === "manager"
+            ? "Gerentes acessam apenas a unidade vinculada ao convite."
+            : "Contabilidades acessam apenas os CNPJs autorizados pelo dono."
+        );
         return;
       }
       updateStore((prev) => {

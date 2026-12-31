@@ -12,8 +12,8 @@ import {
 import { PoweredByVolteBadge, VoltePagLogo } from "@/components/brand/VoltePagLogo";
 import { useVoltePag } from "@/context/VoltePagContext";
 import {
+  ACCOUNTANT_PROFILE,
   DemoScenario,
-  LICENSEE_PROFILE,
   MANAGER_PROFILE,
   OWNER_PROFILE,
 } from "@/data/mockData";
@@ -72,14 +72,14 @@ const SCENARIOS: ScenarioMeta[] = [
     defaultEmail: MANAGER_PROFILE.email,
   },
   {
-    id: "licensee",
-    title: "Licenciado",
-    desc: "Carteira com faturas, composição de split, extrato e relatórios.",
-    routeLabel: "→ /app/licenciado",
-    targetPath: "/app/licenciado",
-    roleLabel: "Licenciado",
-    scopeLabel: "Carteira Regional Sul/Sudeste (sem caixa privado)",
-    defaultEmail: LICENSEE_PROFILE.email,
+    id: "accountant",
+    title: "Contabilidade",
+    desc: "CNPJs autorizados pelo dono e equipe de contadores gerenciada pelo escritório.",
+    routeLabel: "→ /app/contabilidade",
+    targetPath: "/app/contabilidade",
+    roleLabel: "Contabilidade",
+    scopeLabel: "Lojas autorizadas com acessos separados por equipe",
+    defaultEmail: ACCOUNTANT_PROFILE.email,
   },
 ];
 
@@ -196,7 +196,7 @@ function EntrarContent() {
 
               <div className="vp-field">
                 <label htmlFor="login-email" className="vp-label">
-                  Gmail do dono, gerente ou licenciado
+                  E-mail do dono, gerente ou contador
                 </label>
                 <input
                   id="login-email"
@@ -373,10 +373,10 @@ function EntrarContent() {
               <button
                 type="button"
                 className="vp-btn vp-btn-secondary vp-btn-sm"
-                onClick={() => handleQuickDemo("licensee")}
-                id="demo-licensee"
+                onClick={() => handleQuickDemo("accountant")}
+                id="demo-accountant"
               >
-                Demo Licenciado
+                Demo Contabilidade
               </button>
             </div>
           </div>

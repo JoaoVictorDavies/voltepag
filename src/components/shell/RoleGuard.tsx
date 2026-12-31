@@ -29,9 +29,11 @@ export function RoleGuard({
 
   if (!permitted) {
     const fallbackHref =
-      session.role === "licensee" || session.contextId === "licensee"
-        ? "/app/licenciado"
-        : "/app";
+      session.role === "accountant"
+        ? "/app/contabilidade"
+        : session.role === "licensee" || session.contextId === "licensee"
+          ? "/app/licenciado"
+          : "/app";
 
     return (
       <div

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "VoltePag! — Controle Financeiro Volte",
     short_name: "VoltePag!",
     description:
-      "Camada financeira, de controle operacional multi-CNPJ e de carteiras de licenciados do ecossistema Volte.",
+      "Gestão financeira e operacional multi-CNPJ com acesso contábil no ecossistema Volte.",
     start_url: "/app",
     scope: "/",
     display: "standalone",

@@ -7,6 +7,7 @@ import {
   ArrowLeftRight,
   BarChart3,
   Briefcase,
+  Calculator,
   CreditCard,
   LayoutDashboard,
   Link2,
@@ -44,6 +45,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   const isLicenseeView =
     session.contextId === "licensee" || session.role === "licensee";
   const isManagerView = session.role === "manager";
+  const isAccountantView = session.role === "accountant";
 
   const navItems: NavItem[] = isLicenseeView
     ? [
@@ -96,6 +98,17 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
             match: (p) => p === "/app",
           },
         ]
+      : isAccountantView
+        ? [
+            {
+              key: "accounting-home",
+              label: "CNPJs e equipe",
+              shortLabel: "Contábil",
+              href: "/app/contabilidade",
+              icon: <Calculator size={18} />,
+              match: (p) => p.startsWith("/app/contabilidade"),
+            },
+          ]
       : [
           {
             key: "own-home",
@@ -135,13 +148,17 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
     ? "Papel: Licenciado"
     : isManagerView
       ? "Papel: Gerente"
-      : "Papel: Dono";
+      : isAccountantView
+        ? "Papel: Contabilidade"
+        : "Papel: Dono";
 
   const sectionLabel = isLicenseeView
     ? "Carteira do Licenciado"
     : isManagerView
       ? "Operação da Unidade"
-      : "Console do Dono";
+      : isAccountantView
+        ? "Escritório contábil"
+        : "Console do Dono";
 
   return (
     <div className={styles.shell}>
