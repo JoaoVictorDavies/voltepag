@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "VoltePag! — controle financeiro e operacional multi-CNPJ do ecossistema Volte";
+  "VoltePag! — gestão multi-CNPJ, operação conectada e acesso contábil";
 export const size = {
   width: 1200,
   height: 630,
@@ -75,7 +75,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.35,
             }}
           >
-            Controle financeiro e operacional multi-CNPJ para o ecossistema Volte.
+            Gestão multi-CNPJ, operação conectada e acessos contábeis.
           </div>
           <div
             style={{

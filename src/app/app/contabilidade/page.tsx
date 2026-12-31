@@ -323,7 +323,8 @@ function ContabilidadeContent() {
                   </td>
                   <td>
                     <span className={styles.permissionSummary}>
-                      {member.permissions.length} permissões
+                      {member.permissions.length}{" "}
+                      {member.permissions.length === 1 ? "permissão" : "permissões"}
                     </span>
                   </td>
                   <td>
@@ -390,7 +391,8 @@ function ContabilidadeContent() {
                 {member.unitIds.map((id) => getUnit(id).shortName).join(", ")}
               </div>
               <div className={styles.mobileDetail}>
-                <strong>Permissões:</strong> {member.permissions.length} itens
+                <strong>Permissões:</strong> {member.permissions.length}{" "}
+                {member.permissions.length === 1 ? "permissão" : "permissões"}
               </div>
               {member.status !== "Revogado" ? (
                 <div className={styles.mobileActions}>
